@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-sans: "Public Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    /* AquaGuard AI Environmental-Tech Color System */
+    --ag-bg: #0B172A;
+    --ag-surface: #12243A;
+    --ag-surface-hover: #172E49;
+    --ag-border: #1F3756;
+    --ag-teal: #00C2B8;
+    --ag-teal-hover: #00D4C9;
+    --ag-cyan: #38D9E6;
+    --ag-text: #F1F5F9;
+    --ag-text-muted: #94A3B8;
+
+    /* Semantic Risk & Status Tokens (used strictly for risk & alerts) */
+    --ag-risk-low: #22C55E;
+    --ag-risk-moderate: #F59E0B;
+    --ag-risk-high: #EF4444;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--ag-bg);
+    color: var(--ag-text);
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reusable semantic surface & control primitives */
+.ag-panel {
+  background-color: var(--ag-surface);
+  border: 1px solid var(--ag-border);
+  border-radius: 0.625rem;
+}
+
+.ag-inset {
+  background-color: var(--ag-bg);
+  border: 1px solid var(--ag-border);
+  border-radius: 0.5rem;
+}
+
+.ag-input {
+  background-color: var(--ag-bg);
+  border: 1px solid var(--ag-border);
+  color: var(--ag-text);
+  border-radius: 0.5rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ag-input::placeholder {
+  color: #64748B;
+}
+
+.ag-input:focus {
+  outline: none;
+  border-color: var(--ag-teal);
+  box-shadow: 0 0 0 2px rgba(0, 194, 184, 0.2);
+}
+
+.ag-btn-primary {
+  background-color: var(--ag-teal);
+  color: #06202B;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.ag-btn-primary:hover:not(:disabled) {
+  background-color: var(--ag-teal-hover);
+}
+
+.ag-btn-primary:focus-visible {
+  outline: 2px solid var(--ag-cyan);
+  outline-offset: 2px;
+}
+
+.ag-btn-secondary {
+  background-color: var(--ag-bg);
+  border: 1px solid var(--ag-border);
+  color: var(--ag-text);
+  font-weight: 500;
+  border-radius: 0.5rem;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.ag-btn-secondary:hover:not(:disabled) {
+  border-color: var(--ag-teal);
+  background-color: var(--ag-surface-hover);
+}

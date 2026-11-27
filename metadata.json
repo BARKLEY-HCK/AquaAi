@@ -1,0 +1,6 @@
+{
+  "name": "AquaGuard AI",
+  "description": "AI-powered freshwater monitoring and saltwater-intrusion risk-awareness platform for coastal Kenya (Mombasa, Kwale, Kilifi).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
